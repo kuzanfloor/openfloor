@@ -55,7 +55,7 @@ class Finding:
     detail: str
 
 
-UNCONFIRMED_MARK = "NON confermato"
+TIER_OK = {"project", "incubator"}
 
 
 @dataclass
@@ -64,6 +64,7 @@ class Subject:
     symbol: str
     address: str
     source: str
+    source_tier: str = "unconfirmed"
     findings: list[Finding] = field(default_factory=list)
     namesakes: int = 0
     addr_hits: int = 0
@@ -73,7 +74,7 @@ class Subject:
 
     @property
     def source_confirmed(self) -> bool:
-        return UNCONFIRMED_MARK not in self.source
+        return self.source_tier in TIER_OK
 
     @property
     def outcome(self) -> str:
@@ -105,7 +106,7 @@ def confusion_surface(symbol: str, address: str) -> tuple[int, int]:
 def check(sub: Subject) -> Subject:
     if not sub.source_confirmed:
         sub.add("provenance", UNVERIFIED,
-                "indirizzo non confermato da una fonte autenticata del progetto — "
+                "nessuna fonte autenticata per questo indirizzo — "
                 "ogni misura sotto e' descrittiva, non attribuibile")
     tok = get(f"/tokens/{sub.address}")
     if tok is None:
@@ -178,7 +179,7 @@ def check(sub: Subject) -> Subject:
 def main() -> int:
     src = Path(__file__).parent / "sources.json"
     data = json.loads(src.read_text())
-    subs = [Subject(s["project"], s["symbol"], s["address"], s["source"]) for s in data["subjects"]]
+    subs = [Subject(s["project"], s["symbol"], s["address"], s["source"], s.get("source_tier", "unconfirmed")) for s in data["subjects"]]
 
     out: list[dict] = []
     for sub in subs:

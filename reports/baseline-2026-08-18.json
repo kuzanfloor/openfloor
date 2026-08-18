@@ -16,7 +16,8 @@
       "project": "DERP",
       "symbol": "DERP",
       "address": "0x6543B7746ca744C4bb2198191E71f40FF04C41b9",
-      "source": "stonkbrokers.cash/launcher/special-projects",
+      "source": "stonkbrokers.cash/launcher/special-projects \u2014 href pubblicato dall'incubatore",
+      "source_tier": "incubator",
       "findings": [
         {
           "field": "symbol",
@@ -57,7 +58,8 @@
       "project": "Chain Mancers",
       "symbol": "MANCER",
       "address": "0xc72F232a6869e6CF34dC06129AfFD07F8a2a246A",
-      "source": "stonkbrokers.cash/launcher/special-projects",
+      "source": "stonkbrokers.cash/launcher/special-projects \u2014 href pubblicato dall'incubatore",
+      "source_tier": "incubator",
       "findings": [
         {
           "field": "symbol",
@@ -67,7 +69,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "5485 holder"
+          "detail": "5489 holder"
         },
         {
           "field": "supply",
@@ -98,7 +100,8 @@
       "project": "TickerYard",
       "symbol": "YARD",
       "address": "0xE3FA12dA7fa026B21817f16622E8AE48fA785166",
-      "source": "stonkbrokers.cash/launcher/special-projects",
+      "source": "stonkbrokers.cash/launcher/special-projects \u2014 href pubblicato dall'incubatore. tickeryard.com e' un teaser, nessun CA",
+      "source_tier": "incubator",
       "findings": [
         {
           "field": "symbol",
@@ -140,6 +143,7 @@
       "symbol": "SLEUTH",
       "address": "0x193674b72B6aA1905FC47BdbC19b30A53b666666",
       "source": "x.com/sleuthintel status 2088058058303848772 (2026-08-14): 'The only CA'",
+      "source_tier": "project",
       "findings": [
         {
           "field": "symbol",
@@ -180,7 +184,8 @@
       "project": "The Card Wall",
       "symbol": "WALL",
       "address": "0xB03058B8A39f3967DF08d833682C1c99b29821B1",
-      "source": "stonkbrokers.cash/launcher/special-projects",
+      "source": "stonkbrokers.cash/launcher/special-projects \u2014 href pubblicato dall'incubatore. protocol.thecardwall.com dice 'coming soon', nessun CA",
+      "source_tier": "incubator",
       "findings": [
         {
           "field": "symbol",
@@ -190,7 +195,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "1988 holder"
+          "detail": "1987 holder"
         },
         {
           "field": "supply",
@@ -221,7 +226,8 @@
       "project": "Oakmont Vault",
       "symbol": "STRIKE",
       "address": "0x5aeD379A72BD2533371d153135c47d5EB61BaBc8",
-      "source": "stonkbrokers.cash/launcher/special-projects",
+      "source": "bio di x.com/OakmontVault ($STRIKE 0x5aeD\u2026) + href su stonkbrokers.cash \u2014 due fonti concordi",
+      "source_tier": "project",
       "findings": [
         {
           "field": "symbol",
@@ -231,7 +237,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "1772 holder"
+          "detail": "1773 holder"
         },
         {
           "field": "supply",
@@ -262,7 +268,8 @@
       "project": "StonkBrokers",
       "symbol": "STONKBROKER",
       "address": "0xe934e36A439C94017B64a3FecE66AF12099aBF50",
-      "source": "coingecko.com/en/coins/stonkbroker",
+      "source": "coingecko.com/en/coins/stonkbroker + contratto dell'ecosistema Clutch",
+      "source_tier": "incubator",
       "findings": [
         {
           "field": "symbol",
@@ -272,7 +279,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "26534 holder"
+          "detail": "26530 holder"
         },
         {
           "field": "supply",
@@ -298,6 +305,48 @@
       "namesakes": 50,
       "addr_hits": 1,
       "outcome": "VERIFIED"
+    },
+    {
+      "project": "Oakmont Vault (reserve)",
+      "symbol": "RESERVE",
+      "address": "0x8d6FF05c40899bFbC618e203052A8cd02D0e9581",
+      "source": "bio di x.com/OakmontVault ($RESERVE 0x8d6F\u2026)",
+      "source_tier": "project",
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "RESERVE conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "561 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "35,836,547 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "COULD_NOT_VERIFY",
+          "detail": "explorer riporta mcap e volume a zero \u2014 non significa assenza di mercato, significa che questa fonte non li ha"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 28.7% in contratti (LP/locker), 16.1% in wallet"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "COULD_NOT_VERIFY"
     }
   ]
 }

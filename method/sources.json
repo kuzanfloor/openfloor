@@ -10,22 +10,25 @@
       "project": "DERP",
       "symbol": "DERP",
       "address": "0x6543B7746ca744C4bb2198191E71f40FF04C41b9",
-      "source": "stonkbrokers.cash/launcher/special-projects",
-      "retrieved": "2026-08-17"
+      "source": "stonkbrokers.cash/launcher/special-projects — href pubblicato dall'incubatore",
+      "retrieved": "2026-08-17",
+      "source_tier": "incubator"
     },
     {
       "project": "Chain Mancers",
       "symbol": "MANCER",
       "address": "0xc72F232a6869e6CF34dC06129AfFD07F8a2a246A",
-      "source": "stonkbrokers.cash/launcher/special-projects",
-      "retrieved": "2026-08-17"
+      "source": "stonkbrokers.cash/launcher/special-projects — href pubblicato dall'incubatore",
+      "retrieved": "2026-08-17",
+      "source_tier": "incubator"
     },
     {
       "project": "TickerYard",
       "symbol": "YARD",
       "address": "0xE3FA12dA7fa026B21817f16622E8AE48fA785166",
-      "source": "stonkbrokers.cash/launcher/special-projects",
-      "retrieved": "2026-08-17"
+      "source": "stonkbrokers.cash/launcher/special-projects — href pubblicato dall'incubatore. tickeryard.com e' un teaser, nessun CA",
+      "retrieved": "2026-08-17",
+      "source_tier": "incubator"
     },
     {
       "project": "Sleuth Intel",
@@ -33,28 +36,40 @@
       "address": "0x193674b72B6aA1905FC47BdbC19b30A53b666666",
       "source": "x.com/sleuthintel status 2088058058303848772 (2026-08-14): 'The only CA'",
       "retrieved": "2026-08-18",
-      "note": "Trading in pausa dal 15/08 per decisione annunciata del team (liquidita' ritirata). La quota quasi totale in contratti e' coerente con questo e con il lock dichiarato a 4 anni."
+      "note": "Trading in pausa dal 15/08 per decisione annunciata del team (liquidita' ritirata). La quota quasi totale in contratti e' coerente con questo e con il lock dichiarato a 4 anni.",
+      "source_tier": "project"
     },
     {
       "project": "The Card Wall",
       "symbol": "WALL",
       "address": "0xB03058B8A39f3967DF08d833682C1c99b29821B1",
-      "source": "stonkbrokers.cash/launcher/special-projects",
-      "retrieved": "2026-08-17"
+      "source": "stonkbrokers.cash/launcher/special-projects — href pubblicato dall'incubatore. protocol.thecardwall.com dice 'coming soon', nessun CA",
+      "retrieved": "2026-08-17",
+      "source_tier": "incubator"
     },
     {
       "project": "Oakmont Vault",
       "symbol": "STRIKE",
       "address": "0x5aeD379A72BD2533371d153135c47d5EB61BaBc8",
-      "source": "stonkbrokers.cash/launcher/special-projects",
-      "retrieved": "2026-08-17"
+      "source": "bio di x.com/OakmontVault ($STRIKE 0x5aeD…) + href su stonkbrokers.cash — due fonti concordi",
+      "retrieved": "2026-08-17",
+      "source_tier": "project"
     },
     {
       "project": "StonkBrokers",
       "symbol": "STONKBROKER",
       "address": "0xe934e36A439C94017B64a3FecE66AF12099aBF50",
-      "source": "coingecko.com/en/coins/stonkbroker",
-      "retrieved": "2026-08-17"
+      "source": "coingecko.com/en/coins/stonkbroker + contratto dell'ecosistema Clutch",
+      "retrieved": "2026-08-17",
+      "source_tier": "incubator"
+    },
+    {
+      "project": "Oakmont Vault (reserve)",
+      "symbol": "RESERVE",
+      "address": "0x8d6FF05c40899bFbC618e203052A8cd02D0e9581",
+      "source_tier": "project",
+      "source": "bio di x.com/OakmontVault ($RESERVE 0x8d6F…)",
+      "retrieved": "2026-08-18"
     }
   ],
   "known_impostors": [
@@ -65,5 +80,10 @@
       "holders": 4401,
       "note": "porta il nome PIU' completo del token vero ('Sleuth Intel' contro 'Sleuth'), quindi in una lista di risultati appare piu' ufficiale dell'originale"
     }
-  ]
+  ],
+  "_tiers": {
+    "project": "canale controllato dal progetto — il verdetto puo' essere pieno",
+    "incubator": "indirizzo pubblicato da chi lo ha incubato: forte, ma non e' il progetto a dirlo",
+    "unconfirmed": "nessuna fonte autenticata — mette un tetto a COULD_NOT_VERIFY"
+  }
 }
