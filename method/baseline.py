@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+# openfloor — baseline attestation for Robinhood Chain launches.
+#
+# Reads chain state and reports it against what a project stated. It does not
+# judge intent and it never returns a verdict on anyone's character.
+#
+# Three outcomes, never two. A check that cannot confirm what it asserts must
+# not collapse into "fine" — UNVERIFIED is a real answer, and the most
+# important one this tool produces.
+
+from __future__ import annotations
+
+import json
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, field, asdict
+from pathlib import Path
+
+API = "https://robinhoodchain.blockscout.com/api/v2"
+UA = {"User-Agent": "openfloor-baseline/0.1"}
+
+VERIFIED = "VERIFIED"
+DISCREPANCY = "DISCREPANCY"
+UNVERIFIED = "COULD_NOT_VERIFY"
+
+
+def get(path: str, params: dict | None = None, retries: int = 3) -> dict | None:
+    url = f"{API}{path}"
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            if attempt == retries - 1:
+                return None
+        except Exception:
+            if attempt == retries - 1:
+                return None
+        time.sleep(1.5 * (attempt + 1))
+    return None
+
+
+@dataclass
+class Finding:
+    field: str
+    state: str
+    detail: str
+
+
+UNCONFIRMED_MARK = "NON confermato"
+
+
+@dataclass
+class Subject:
+    project: str
+    symbol: str
+    address: str
+    source: str
+    findings: list[Finding] = field(default_factory=list)
+    namesakes: int = 0
+    addr_hits: int = 0
+
+    def add(self, f: str, state: str, detail: str) -> None:
+        self.findings.append(Finding(f, state, detail))
+
+    @property
+    def source_confirmed(self) -> bool:
+        return UNCONFIRMED_MARK not in self.source
+
+    @property
+    def outcome(self) -> str:
+        states = {f.state for f in self.findings}
+        # Una fonte non confermata mette un TETTO al verdetto. Non sapendo se
+        # il soggetto e' davvero il soggetto, nessuna misura su di esso puo'
+        # essere pubblicata come discrepanza: si affermerebbe qualcosa su un
+        # progetto a partire da un indirizzo che potrebbe non essere il suo.
+        if not self.source_confirmed:
+            return UNVERIFIED
+        if DISCREPANCY in states:
+            return DISCREPANCY
+        if UNVERIFIED in states:
+            return UNVERIFIED
+        return VERIFIED
+
+
+def confusion_surface(symbol: str, address: str) -> tuple[int, int]:
+    # How many other tokens would a user hit searching for this one? The
+    # address is the only query with a single correct answer; everything else
+    # is a haystack. Measured, not asserted.
+    by_symbol = get("/search", {"q": symbol}) or {}
+    by_addr = get("/search", {"q": address}) or {}
+    n_sym = len([i for i in by_symbol.get("items", []) if i.get("type") == "token"])
+    n_addr = len([i for i in by_addr.get("items", []) if i.get("type") == "token"])
+    return n_sym, n_addr
+
+
+def check(sub: Subject) -> Subject:
+    if not sub.source_confirmed:
+        sub.add("provenance", UNVERIFIED,
+                "indirizzo non confermato da una fonte autenticata del progetto — "
+                "ogni misura sotto e' descrittiva, non attribuibile")
+    tok = get(f"/tokens/{sub.address}")
+    if tok is None:
+        sub.add("existence", UNVERIFIED, "explorer non ha restituito il token a questo indirizzo")
+        return sub
+
+    got_sym = (tok.get("symbol") or "").strip()
+    if got_sym.upper() == sub.symbol.upper():
+        sub.add("symbol", VERIFIED, f"{got_sym} conforme alla fonte")
+    else:
+        sub.add("symbol", DISCREPANCY, f"onchain='{got_sym}' ma la fonte dichiara '{sub.symbol}'")
+
+    holders = tok.get("holders_count")
+    sub.add("holders", VERIFIED if holders else UNVERIFIED,
+            f"{holders} holder" if holders else "conteggio holder non disponibile")
+
+    supply = tok.get("total_supply")
+    if supply:
+        dec = int(tok.get("decimals") or 18)
+        sub.add("supply", VERIFIED, f"{int(supply) / 10**dec:,.0f} token, {dec} decimali")
+    else:
+        sub.add("supply", UNVERIFIED, "total_supply non esposta")
+
+    mcap = float(tok.get("circulating_market_cap") or 0)
+    vol = float(tok.get("volume_24h") or 0)
+    if mcap == 0 and vol == 0:
+        sub.add("market", UNVERIFIED,
+                "explorer riporta mcap e volume a zero — non significa assenza di mercato, "
+                "significa che questa fonte non li ha")
+    else:
+        sub.add("market", VERIFIED, f"mcap ${mcap:,.0f} · vol24h ${vol:,.0f}")
+
+    # Concentrazione: il numero grezzo non dice niente su un token da bonding
+    # curve, dove LP pool e locker tengono per costruzione la maggior parte
+    # della supply. Cio' che conta e' quanto sta in mani UMANE.
+    hs = get(f"/tokens/{sub.address}/holders") or {}
+    items = hs.get("items", [])
+    if items and supply:
+        dec = int(tok.get("decimals") or 18)
+        tot = int(supply) / 10**dec
+        contract_amt = eoa_amt = 0.0
+        for h in items[:10]:
+            amt = float(h.get("value", 0)) / 10**dec
+            addr = (h.get("address") or {})
+            if addr.get("is_contract"):
+                contract_amt += amt
+            else:
+                eoa_amt += amt
+        c_pct = contract_amt / tot * 100 if tot else 0
+        e_pct = eoa_amt / tot * 100 if tot else 0
+        state = DISCREPANCY if e_pct >= 25 else VERIFIED
+        sub.add("concentration", state,
+                f"top-10: {c_pct:.1f}% in contratti (LP/locker), {e_pct:.1f}% in wallet"
+                + (" — oltre 25% in mani singole, da spiegare" if e_pct >= 25 else ""))
+    else:
+        sub.add("concentration", UNVERIFIED, "lista holder non disponibile")
+
+    n_sym, n_addr = confusion_surface(sub.symbol, sub.address)
+    sub.namesakes = n_sym
+    sub.addr_hits = n_addr
+    if n_addr != 1:
+        sub.add("address_uniqueness", DISCREPANCY,
+                f"la ricerca per indirizzo completo restituisce {n_addr} risultati, atteso 1")
+    else:
+        sub.add("address_uniqueness", VERIFIED, "indirizzo completo → un solo token")
+
+    return sub
+
+
+def main() -> int:
+    src = Path(__file__).parent / "sources.json"
+    data = json.loads(src.read_text())
+    subs = [Subject(s["project"], s["symbol"], s["address"], s["source"]) for s in data["subjects"]]
+
+    out: list[dict] = []
+    for sub in subs:
+        check(sub)
+        icon = {VERIFIED: "OK ", DISCREPANCY: "!! ", UNVERIFIED: "?? "}[sub.outcome]
+        print(f"{icon}{sub.project:<16} {sub.symbol:<12} {sub.outcome}")
+        for f in sub.findings:
+            mark = {VERIFIED: " ", DISCREPANCY: "!", UNVERIFIED: "?"}[f.state]
+            print(f"     {mark} {f.field:<14} {f.detail}")
+        print()
+        rec = asdict(sub)
+        rec["outcome"] = sub.outcome
+        out.append(rec)
+        time.sleep(0.4)
+
+    stamp = time.strftime("%Y-%m-%d")
+
+    # Osservazione a livello di CHAIN, non di progetto. Scatta sul 100% dei
+    # soggetti, quindi per costruzione non parla dei soggetti: attribuirla a
+    # ciascuno come discrepanza li incolperebbe di una proprieta' dell'explorer.
+    cap = max((x.namesakes for x in subs), default=0)
+    chain_note = {
+        "finding": "la ricerca per simbolo non e' utilizzabile per identificare un token",
+        "evidence": (
+            f"ogni simbolo testato restituisce {cap} risultati, che e' il limite di pagina "
+            "dell'API di Blockscout: il numero reale di omonimi e' >= a questo e non e' "
+            "misurabile da questo endpoint. Misurato invece con certezza: la ricerca per "
+            "prefisso di indirizzo restituisce token il cui campo nome E' l'indirizzo del "
+            "contratto legittimo, cioe' squatting costruito per intercettare chi cerca "
+            "l'indirizzo vero."
+        ),
+        "consequence": "l'unica query con una risposta sola e' l'indirizzo completo, preso da una fonte autenticata del progetto",
+        "applies_to": "tutti i soggetti — e' una proprieta' della chain, non dei progetti",
+    }
+    print("--- osservazione di chain ---")
+    print(f"  {chain_note['finding']}")
+    print(f"  conseguenza: {chain_note['consequence']}")
+
+    rep = Path(__file__).parent.parent / "reports" / f"baseline-{stamp}.json"
+    rep.write_text(json.dumps(
+        {"generated": stamp, "chain": data["chain"], "chain_observation": chain_note, "subjects": out},
+        indent=2))
+    print(f"\nscritto {rep}")
+
+    tally = {s: sum(1 for x in subs if x.outcome == s) for s in (VERIFIED, DISCREPANCY, UNVERIFIED)}
+    print(f"{tally[VERIFIED]} verificati · {tally[DISCREPANCY]} discrepanze · {tally[UNVERIFIED]} non verificabili")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

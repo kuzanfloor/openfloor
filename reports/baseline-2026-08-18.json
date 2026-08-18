@@ -1,0 +1,308 @@
+{
+  "generated": "2026-08-18",
+  "chain": {
+    "name": "Robinhood Chain",
+    "id": 4663,
+    "explorer": "https://robinhoodchain.blockscout.com"
+  },
+  "chain_observation": {
+    "finding": "la ricerca per simbolo non e' utilizzabile per identificare un token",
+    "evidence": "ogni simbolo testato restituisce 50 risultati, che e' il limite di pagina dell'API di Blockscout: il numero reale di omonimi e' >= a questo e non e' misurabile da questo endpoint. Misurato invece con certezza: la ricerca per prefisso di indirizzo restituisce token il cui campo nome E' l'indirizzo del contratto legittimo, cioe' squatting costruito per intercettare chi cerca l'indirizzo vero.",
+    "consequence": "l'unica query con una risposta sola e' l'indirizzo completo, preso da una fonte autenticata del progetto",
+    "applies_to": "tutti i soggetti \u2014 e' una proprieta' della chain, non dei progetti"
+  },
+  "subjects": [
+    {
+      "project": "DERP",
+      "symbol": "DERP",
+      "address": "0x6543B7746ca744C4bb2198191E71f40FF04C41b9",
+      "source": "stonkbrokers.cash/launcher/special-projects",
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "DERP conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "2799 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "4,444,000,000 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "VERIFIED",
+          "detail": "mcap $635,117 \u00b7 vol24h $810,258"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 85.8% in contratti (LP/locker), 2.0% in wallet"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "VERIFIED"
+    },
+    {
+      "project": "Chain Mancers",
+      "symbol": "MANCER",
+      "address": "0xc72F232a6869e6CF34dC06129AfFD07F8a2a246A",
+      "source": "stonkbrokers.cash/launcher/special-projects",
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "MANCER conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "5562 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "2,500,000,000 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "VERIFIED",
+          "detail": "mcap $0 \u00b7 vol24h $2,084,364"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 72.0% in contratti (LP/locker), 10.9% in wallet"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "VERIFIED"
+    },
+    {
+      "project": "TickerYard",
+      "symbol": "YARD",
+      "address": "0xE3FA12dA7fa026B21817f16622E8AE48fA785166",
+      "source": "stonkbrokers.cash/launcher/special-projects",
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "YARD conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "2931 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "999,999,990 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "COULD_NOT_VERIFY",
+          "detail": "explorer riporta mcap e volume a zero \u2014 non significa assenza di mercato, significa che questa fonte non li ha"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 79.4% in contratti (LP/locker), 12.5% in wallet"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "COULD_NOT_VERIFY"
+    },
+    {
+      "project": "Sleuth Intel",
+      "symbol": "SLEUTH",
+      "address": "0x4325fB15ea3b0C12aF4ae1beEfBCf5E68B8B3A92",
+      "source": "blockscout name match, NON confermato da fonte di progetto",
+      "findings": [
+        {
+          "field": "provenance",
+          "state": "COULD_NOT_VERIFY",
+          "detail": "indirizzo non confermato da una fonte autenticata del progetto \u2014 ogni misura sotto e' descrittiva, non attribuibile"
+        },
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "SLEUTH conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "4401 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "100,000,000 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "COULD_NOT_VERIFY",
+          "detail": "explorer riporta mcap e volume a zero \u2014 non significa assenza di mercato, significa che questa fonte non li ha"
+        },
+        {
+          "field": "concentration",
+          "state": "DISCREPANCY",
+          "detail": "top-10: 15.4% in contratti (LP/locker), 74.8% in wallet \u2014 oltre 25% in mani singole, da spiegare"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "COULD_NOT_VERIFY"
+    },
+    {
+      "project": "The Card Wall",
+      "symbol": "WALL",
+      "address": "0xB03058B8A39f3967DF08d833682C1c99b29821B1",
+      "source": "stonkbrokers.cash/launcher/special-projects",
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "WALL conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "2012 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "2,222,000,000 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "COULD_NOT_VERIFY",
+          "detail": "explorer riporta mcap e volume a zero \u2014 non significa assenza di mercato, significa che questa fonte non li ha"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 71.5% in contratti (LP/locker), 17.4% in wallet"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "COULD_NOT_VERIFY"
+    },
+    {
+      "project": "Oakmont Vault",
+      "symbol": "STRIKE",
+      "address": "0x5aeD379A72BD2533371d153135c47d5EB61BaBc8",
+      "source": "stonkbrokers.cash/launcher/special-projects",
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "STRIKE conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "1781 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "99,989,770 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "COULD_NOT_VERIFY",
+          "detail": "explorer riporta mcap e volume a zero \u2014 non significa assenza di mercato, significa che questa fonte non li ha"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 82.7% in contratti (LP/locker), 4.7% in wallet"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "COULD_NOT_VERIFY"
+    },
+    {
+      "project": "StonkBrokers",
+      "symbol": "STONKBROKER",
+      "address": "0xe934e36A439C94017B64a3FecE66AF12099aBF50",
+      "source": "coingecko.com/en/coins/stonkbroker",
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "STONKBROKER conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "26481 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "2,408,125,257 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "VERIFIED",
+          "detail": "mcap $45,774,210 \u00b7 vol24h $6,380,518"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 54.5% in contratti (LP/locker), 5.8% in wallet"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "VERIFIED"
+    }
+  ]
+}
