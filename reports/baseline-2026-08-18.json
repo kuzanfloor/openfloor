@@ -26,7 +26,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "2799 holder"
+          "detail": "2789 holder"
         },
         {
           "field": "supply",
@@ -41,7 +41,7 @@
         {
           "field": "concentration",
           "state": "VERIFIED",
-          "detail": "top-10: 85.8% in contratti (LP/locker), 2.0% in wallet"
+          "detail": "top-10: 85.7% in contratti (LP/locker), 2.0% in wallet"
         },
         {
           "field": "address_uniqueness",
@@ -67,7 +67,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "5562 holder"
+          "detail": "5485 holder"
         },
         {
           "field": "supply",
@@ -82,7 +82,7 @@
         {
           "field": "concentration",
           "state": "VERIFIED",
-          "detail": "top-10: 72.0% in contratti (LP/locker), 10.9% in wallet"
+          "detail": "top-10: 72.4% in contratti (LP/locker), 11.0% in wallet"
         },
         {
           "field": "address_uniqueness",
@@ -108,7 +108,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "2931 holder"
+          "detail": "2917 holder"
         },
         {
           "field": "supply",
@@ -123,7 +123,7 @@
         {
           "field": "concentration",
           "state": "VERIFIED",
-          "detail": "top-10: 79.4% in contratti (LP/locker), 12.5% in wallet"
+          "detail": "top-10: 79.5% in contratti (LP/locker), 12.6% in wallet"
         },
         {
           "field": "address_uniqueness",
@@ -138,14 +138,9 @@
     {
       "project": "Sleuth Intel",
       "symbol": "SLEUTH",
-      "address": "0x4325fB15ea3b0C12aF4ae1beEfBCf5E68B8B3A92",
-      "source": "blockscout name match, NON confermato da fonte di progetto",
+      "address": "0x193674b72B6aA1905FC47BdbC19b30A53b666666",
+      "source": "x.com/sleuthintel status 2088058058303848772 (2026-08-14): 'The only CA'",
       "findings": [
-        {
-          "field": "provenance",
-          "state": "COULD_NOT_VERIFY",
-          "detail": "indirizzo non confermato da una fonte autenticata del progetto \u2014 ogni misura sotto e' descrittiva, non attribuibile"
-        },
         {
           "field": "symbol",
           "state": "VERIFIED",
@@ -154,7 +149,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "4401 holder"
+          "detail": "487 holder"
         },
         {
           "field": "supply",
@@ -168,8 +163,8 @@
         },
         {
           "field": "concentration",
-          "state": "DISCREPANCY",
-          "detail": "top-10: 15.4% in contratti (LP/locker), 74.8% in wallet \u2014 oltre 25% in mani singole, da spiegare"
+          "state": "VERIFIED",
+          "detail": "top-10: 99.6% in contratti (LP/locker), 0.2% in wallet"
         },
         {
           "field": "address_uniqueness",
@@ -195,7 +190,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "2012 holder"
+          "detail": "1988 holder"
         },
         {
           "field": "supply",
@@ -210,7 +205,7 @@
         {
           "field": "concentration",
           "state": "VERIFIED",
-          "detail": "top-10: 71.5% in contratti (LP/locker), 17.4% in wallet"
+          "detail": "top-10: 72.4% in contratti (LP/locker), 17.5% in wallet"
         },
         {
           "field": "address_uniqueness",
@@ -236,7 +231,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "1781 holder"
+          "detail": "1772 holder"
         },
         {
           "field": "supply",
@@ -251,7 +246,7 @@
         {
           "field": "concentration",
           "state": "VERIFIED",
-          "detail": "top-10: 82.7% in contratti (LP/locker), 4.7% in wallet"
+          "detail": "top-10: 80.6% in contratti (LP/locker), 5.2% in wallet"
         },
         {
           "field": "address_uniqueness",
@@ -277,12 +272,12 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "26481 holder"
+          "detail": "26534 holder"
         },
         {
           "field": "supply",
           "state": "VERIFIED",
-          "detail": "2,408,125,257 token, 18 decimali"
+          "detail": "2,407,941,925 token, 18 decimali"
         },
         {
           "field": "market",
@@ -292,7 +287,7 @@
         {
           "field": "concentration",
           "state": "VERIFIED",
-          "detail": "top-10: 54.5% in contratti (LP/locker), 5.8% in wallet"
+          "detail": "top-10: 54.3% in contratti (LP/locker), 5.8% in wallet"
         },
         {
           "field": "address_uniqueness",

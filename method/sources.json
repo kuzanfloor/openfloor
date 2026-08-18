@@ -30,9 +30,10 @@
     {
       "project": "Sleuth Intel",
       "symbol": "SLEUTH",
-      "address": "0x4325fB15ea3b0C12aF4ae1beEfBCf5E68B8B3A92",
-      "source": "NON confermato — nessun canale di progetto raggiungibile pubblica un CA (vedi reports/open-questions.md)",
-      "retrieved": "2026-08-18"
+      "address": "0x193674b72B6aA1905FC47BdbC19b30A53b666666",
+      "source": "x.com/sleuthintel status 2088058058303848772 (2026-08-14): 'The only CA'",
+      "retrieved": "2026-08-18",
+      "note": "Trading in pausa dal 15/08 per decisione annunciata del team (liquidita' ritirata). La quota quasi totale in contratti e' coerente con questo e con il lock dichiarato a 4 anni."
     },
     {
       "project": "The Card Wall",
@@ -54,6 +55,15 @@
       "address": "0xe934e36A439C94017B64a3FecE66AF12099aBF50",
       "source": "coingecko.com/en/coins/stonkbroker",
       "retrieved": "2026-08-17"
+    }
+  ],
+  "known_impostors": [
+    {
+      "impersonates": "SLEUTH",
+      "address": "0x4325fB15ea3b0C12aF4ae1beEfBCf5E68B8B3A92",
+      "onchain_name": "Sleuth Intel",
+      "holders": 4401,
+      "note": "porta il nome PIU' completo del token vero ('Sleuth Intel' contro 'Sleuth'), quindi in una lista di risultati appare piu' ufficiale dell'originale"
     }
   ]
 }
