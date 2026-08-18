@@ -20,11 +20,14 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
 API = "https://robinhoodchain.blockscout.com/api/v2"
+DEX = "https://api.dexscreener.com/latest/dex/tokens"
+CHAIN = "robinhood"
 UA = {"User-Agent": "openfloor-baseline/0.1"}
 
 VERIFIED = "VERIFIED"
 DISCREPANCY = "DISCREPANCY"
 UNVERIFIED = "COULD_NOT_VERIFY"
+DISCLOSED = "DISCREPANCY_DISCLOSED"
 
 
 def get(path: str, params: dict | None = None, retries: int = 3) -> dict | None:
@@ -48,6 +51,27 @@ def get(path: str, params: dict | None = None, retries: int = 3) -> dict | None:
     return None
 
 
+def dexscreener(address: str) -> dict | None:
+    try:
+        req = urllib.request.Request(f"{DEX}/{address}", headers=UA)
+        with urllib.request.urlopen(req, timeout=25) as r:
+            d = json.loads(r.read())
+    except Exception:
+        return None
+    pairs = [p for p in (d.get("pairs") or []) if p.get("chainId") == CHAIN]
+    if not pairs:
+        return None
+    best = max(pairs, key=lambda p: float((p.get("liquidity") or {}).get("usd") or 0))
+    return {
+        "price": float(best.get("priceUsd") or 0),
+        "liquidity": float((best.get("liquidity") or {}).get("usd") or 0),
+        "volume24h": float((best.get("volume") or {}).get("h24") or 0),
+        "mcap": float(best.get("marketCap") or 0),
+        "dex": best.get("dexId"),
+        "pairs": len(pairs),
+    }
+
+
 @dataclass
 class Finding:
     field: str
@@ -65,11 +89,18 @@ class Subject:
     address: str
     source: str
     source_tier: str = "unconfirmed"
+    disclosures: list[dict] = field(default_factory=list)
     findings: list[Finding] = field(default_factory=list)
     namesakes: int = 0
     addr_hits: int = 0
 
     def add(self, f: str, state: str, detail: str) -> None:
+        # Se il team aveva dichiarato questa condizione prima che la misurassimo,
+        # il fatto va allegato alla misura. Il numero resta quello che e'.
+        for dsc in self.disclosures:
+            if dsc.get("covers") == f and state == DISCREPANCY:
+                detail += f" · DICHIARATO dal team: {dsc['statement']} ({dsc['source']})"
+                state = DISCLOSED
         self.findings.append(Finding(f, state, detail))
 
     @property
@@ -87,6 +118,8 @@ class Subject:
             return UNVERIFIED
         if DISCREPANCY in states:
             return DISCREPANCY
+        if DISCLOSED in states:
+            return DISCLOSED
         if UNVERIFIED in states:
             return UNVERIFIED
         return VERIFIED
@@ -130,14 +163,28 @@ def check(sub: Subject) -> Subject:
     else:
         sub.add("supply", UNVERIFIED, "total_supply non esposta")
 
-    mcap = float(tok.get("circulating_market_cap") or 0)
-    vol = float(tok.get("volume_24h") or 0)
-    if mcap == 0 and vol == 0:
+    # Il mercato non si legge dall'explorer: quell'endpoint restituisce zero
+    # per tutti questi token, e uno zero che compare su ogni soggetto misura la
+    # fonte, non i soggetti. Stesso errore del conteggio omonimi, forma piu'
+    # sottile.
+    mk = dexscreener(sub.address)
+    if mk is None:
         sub.add("market", UNVERIFIED,
-                "explorer riporta mcap e volume a zero — non significa assenza di mercato, "
-                "significa che questa fonte non li ha")
+                "nessuna coppia su Robinhood Chain — nessun mercato quotato in questo momento")
     else:
-        sub.add("market", VERIFIED, f"mcap ${mcap:,.0f} · vol24h ${vol:,.0f}")
+        sub.add("market", VERIFIED,
+                f"${mk['price']:.6g} · liq ${mk['liquidity']:,.0f} · vol24h ${mk['volume24h']:,.0f} "
+                f"· mcap ${mk['mcap']:,.0f} · {mk['pairs']} coppie, principale su {mk['dex']}")
+
+        # Quanta della capitalizzazione e' effettivamente uscibile. Sleuth ha
+        # sostenuto pubblicamente che "il market cap e' in realta' cio' che si
+        # vede come liquidita'": e' una domanda giusta, e si puo' misurare.
+        if mk["mcap"] > 0:
+            depth = mk["liquidity"] / mk["mcap"] * 100
+            state = DISCREPANCY if depth < 2 else VERIFIED
+            sub.add("exitability", state,
+                    f"liquidita' = {depth:.1f}% della capitalizzazione"
+                    + (" — sotto il 2%, la cifra dichiarata non e' realizzabile" if depth < 2 else ""))
 
     # Concentrazione: il numero grezzo non dice niente su un token da bonding
     # curve, dove LP pool e locker tengono per costruzione la maggior parte
@@ -179,15 +226,15 @@ def check(sub: Subject) -> Subject:
 def main() -> int:
     src = Path(__file__).parent / "sources.json"
     data = json.loads(src.read_text())
-    subs = [Subject(s["project"], s["symbol"], s["address"], s["source"], s.get("source_tier", "unconfirmed")) for s in data["subjects"]]
+    subs = [Subject(s["project"], s["symbol"], s["address"], s["source"], s.get("source_tier", "unconfirmed"), s.get("disclosures", [])) for s in data["subjects"]]
 
     out: list[dict] = []
     for sub in subs:
         check(sub)
-        icon = {VERIFIED: "OK ", DISCREPANCY: "!! ", UNVERIFIED: "?? "}[sub.outcome]
+        icon = {VERIFIED: "OK ", DISCREPANCY: "!! ", DISCLOSED: "~~ ", UNVERIFIED: "?? "}[sub.outcome]
         print(f"{icon}{sub.project:<16} {sub.symbol:<12} {sub.outcome}")
         for f in sub.findings:
-            mark = {VERIFIED: " ", DISCREPANCY: "!", UNVERIFIED: "?"}[f.state]
+            mark = {VERIFIED: " ", DISCREPANCY: "!", DISCLOSED: "~", UNVERIFIED: "?"}[f.state]
             print(f"     {mark} {f.field:<14} {f.detail}")
         print()
         rec = asdict(sub)
@@ -224,8 +271,9 @@ def main() -> int:
         indent=2))
     print(f"\nscritto {rep}")
 
-    tally = {s: sum(1 for x in subs if x.outcome == s) for s in (VERIFIED, DISCREPANCY, UNVERIFIED)}
-    print(f"{tally[VERIFIED]} verificati · {tally[DISCREPANCY]} discrepanze · {tally[UNVERIFIED]} non verificabili")
+    tally = {s: sum(1 for x in subs if x.outcome == s) for s in (VERIFIED, DISCREPANCY, DISCLOSED, UNVERIFIED)}
+    print(f"{tally[VERIFIED]} verificati · {tally[DISCREPANCY]} discrepanze · "
+          f"{tally[DISCLOSED]} dichiarate · {tally[UNVERIFIED]} non verificabili")
     return 0
 
 

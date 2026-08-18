@@ -36,8 +36,14 @@
       "address": "0x193674b72B6aA1905FC47BdbC19b30A53b666666",
       "source": "x.com/sleuthintel status 2088058058303848772 (2026-08-14): 'The only CA'",
       "retrieved": "2026-08-18",
-      "note": "Trading in pausa dal 15/08 per decisione annunciata del team (liquidita' ritirata). La quota quasi totale in contratti e' coerente con questo e con il lock dichiarato a 4 anni.",
-      "source_tier": "project"
+      "source_tier": "project",
+      "disclosures": [
+        {
+          "covers": "exitability",
+          "statement": "liquidita' ritirata e trading in pausa, annunciato dal team",
+          "source": "x.com/sleuthintel 2088595753643938104 (2026-08-15)"
+        }
+      ]
     },
     {
       "project": "The Card Wall",
@@ -85,5 +91,6 @@
     "project": "canale controllato dal progetto — il verdetto puo' essere pieno",
     "incubator": "indirizzo pubblicato da chi lo ha incubato: forte, ma non e' il progetto a dirlo",
     "unconfirmed": "nessuna fonte autenticata — mette un tetto a COULD_NOT_VERIFY"
-  }
+  },
+  "_disclosures": "Una anomalia annunciata dal team PRIMA che qualcuno la misurasse non e' la stessa cosa di una scoperta. Resta una discrepanza rispetto a cio' che un lettore si aspetterebbe, e va detto — ma va detto insieme al fatto che era stata dichiarata, o il numero mente sul progetto."
 }

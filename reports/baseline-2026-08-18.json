@@ -18,6 +18,7 @@
       "address": "0x6543B7746ca744C4bb2198191E71f40FF04C41b9",
       "source": "stonkbrokers.cash/launcher/special-projects \u2014 href pubblicato dall'incubatore",
       "source_tier": "incubator",
+      "disclosures": [],
       "findings": [
         {
           "field": "symbol",
@@ -37,7 +38,12 @@
         {
           "field": "market",
           "state": "VERIFIED",
-          "detail": "mcap $635,117 \u00b7 vol24h $810,258"
+          "detail": "$0.0001812 \u00b7 liq $42,667 \u00b7 vol24h $28,540 \u00b7 mcap $91,186 \u00b7 8 coppie, principale su uniswap"
+        },
+        {
+          "field": "exitability",
+          "state": "VERIFIED",
+          "detail": "liquidita' = 46.8% della capitalizzazione"
         },
         {
           "field": "concentration",
@@ -60,6 +66,7 @@
       "address": "0xc72F232a6869e6CF34dC06129AfFD07F8a2a246A",
       "source": "stonkbrokers.cash/launcher/special-projects \u2014 href pubblicato dall'incubatore",
       "source_tier": "incubator",
+      "disclosures": [],
       "findings": [
         {
           "field": "symbol",
@@ -69,7 +76,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "5489 holder"
+          "detail": "5490 holder"
         },
         {
           "field": "supply",
@@ -79,7 +86,12 @@
         {
           "field": "market",
           "state": "VERIFIED",
-          "detail": "mcap $0 \u00b7 vol24h $2,084,364"
+          "detail": "$0.001496 \u00b7 liq $295,101 \u00b7 vol24h $348,180 \u00b7 mcap $3,358,332 \u00b7 17 coppie, principale su uniswap"
+        },
+        {
+          "field": "exitability",
+          "state": "VERIFIED",
+          "detail": "liquidita' = 8.8% della capitalizzazione"
         },
         {
           "field": "concentration",
@@ -102,6 +114,7 @@
       "address": "0xE3FA12dA7fa026B21817f16622E8AE48fA785166",
       "source": "stonkbrokers.cash/launcher/special-projects \u2014 href pubblicato dall'incubatore. tickeryard.com e' un teaser, nessun CA",
       "source_tier": "incubator",
+      "disclosures": [],
       "findings": [
         {
           "field": "symbol",
@@ -120,8 +133,13 @@
         },
         {
           "field": "market",
-          "state": "COULD_NOT_VERIFY",
-          "detail": "explorer riporta mcap e volume a zero \u2014 non significa assenza di mercato, significa che questa fonte non li ha"
+          "state": "VERIFIED",
+          "detail": "$0.001768 \u00b7 liq $637,104 \u00b7 vol24h $187,156 \u00b7 mcap $1,650,048 \u00b7 13 coppie, principale su up"
+        },
+        {
+          "field": "exitability",
+          "state": "VERIFIED",
+          "detail": "liquidita' = 38.6% della capitalizzazione"
         },
         {
           "field": "concentration",
@@ -136,7 +154,7 @@
       ],
       "namesakes": 50,
       "addr_hits": 1,
-      "outcome": "COULD_NOT_VERIFY"
+      "outcome": "VERIFIED"
     },
     {
       "project": "Sleuth Intel",
@@ -144,6 +162,13 @@
       "address": "0x193674b72B6aA1905FC47BdbC19b30A53b666666",
       "source": "x.com/sleuthintel status 2088058058303848772 (2026-08-14): 'The only CA'",
       "source_tier": "project",
+      "disclosures": [
+        {
+          "covers": "exitability",
+          "statement": "liquidita' ritirata e trading in pausa, annunciato dal team",
+          "source": "x.com/sleuthintel 2088595753643938104 (2026-08-15)"
+        }
+      ],
       "findings": [
         {
           "field": "symbol",
@@ -162,8 +187,13 @@
         },
         {
           "field": "market",
-          "state": "COULD_NOT_VERIFY",
-          "detail": "explorer riporta mcap e volume a zero \u2014 non significa assenza di mercato, significa che questa fonte non li ha"
+          "state": "VERIFIED",
+          "detail": "$0.001573 \u00b7 liq $6 \u00b7 vol24h $1 \u00b7 mcap $157,331 \u00b7 2 coppie, principale su uniswap"
+        },
+        {
+          "field": "exitability",
+          "state": "DISCREPANCY_DISCLOSED",
+          "detail": "liquidita' = 0.0% della capitalizzazione \u2014 sotto il 2%, la cifra dichiarata non e' realizzabile \u00b7 DICHIARATO dal team: liquidita' ritirata e trading in pausa, annunciato dal team (x.com/sleuthintel 2088595753643938104 (2026-08-15))"
         },
         {
           "field": "concentration",
@@ -178,7 +208,7 @@
       ],
       "namesakes": 50,
       "addr_hits": 1,
-      "outcome": "COULD_NOT_VERIFY"
+      "outcome": "DISCREPANCY_DISCLOSED"
     },
     {
       "project": "The Card Wall",
@@ -186,6 +216,7 @@
       "address": "0xB03058B8A39f3967DF08d833682C1c99b29821B1",
       "source": "stonkbrokers.cash/launcher/special-projects \u2014 href pubblicato dall'incubatore. protocol.thecardwall.com dice 'coming soon', nessun CA",
       "source_tier": "incubator",
+      "disclosures": [],
       "findings": [
         {
           "field": "symbol",
@@ -204,8 +235,13 @@
         },
         {
           "field": "market",
-          "state": "COULD_NOT_VERIFY",
-          "detail": "explorer riporta mcap e volume a zero \u2014 non significa assenza di mercato, significa che questa fonte non li ha"
+          "state": "VERIFIED",
+          "detail": "$0.001165 \u00b7 liq $361,839 \u00b7 vol24h $245,515 \u00b7 mcap $2,236,256 \u00b7 8 coppie, principale su up"
+        },
+        {
+          "field": "exitability",
+          "state": "VERIFIED",
+          "detail": "liquidita' = 16.2% della capitalizzazione"
         },
         {
           "field": "concentration",
@@ -220,7 +256,7 @@
       ],
       "namesakes": 50,
       "addr_hits": 1,
-      "outcome": "COULD_NOT_VERIFY"
+      "outcome": "VERIFIED"
     },
     {
       "project": "Oakmont Vault",
@@ -228,6 +264,7 @@
       "address": "0x5aeD379A72BD2533371d153135c47d5EB61BaBc8",
       "source": "bio di x.com/OakmontVault ($STRIKE 0x5aeD\u2026) + href su stonkbrokers.cash \u2014 due fonti concordi",
       "source_tier": "project",
+      "disclosures": [],
       "findings": [
         {
           "field": "symbol",
@@ -237,7 +274,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "1773 holder"
+          "detail": "1772 holder"
         },
         {
           "field": "supply",
@@ -246,8 +283,13 @@
         },
         {
           "field": "market",
-          "state": "COULD_NOT_VERIFY",
-          "detail": "explorer riporta mcap e volume a zero \u2014 non significa assenza di mercato, significa che questa fonte non li ha"
+          "state": "VERIFIED",
+          "detail": "$0.01653 \u00b7 liq $220,181 \u00b7 vol24h $391,832 \u00b7 mcap $1,653,263 \u00b7 6 coppie, principale su up"
+        },
+        {
+          "field": "exitability",
+          "state": "VERIFIED",
+          "detail": "liquidita' = 13.3% della capitalizzazione"
         },
         {
           "field": "concentration",
@@ -262,7 +304,7 @@
       ],
       "namesakes": 50,
       "addr_hits": 1,
-      "outcome": "COULD_NOT_VERIFY"
+      "outcome": "VERIFIED"
     },
     {
       "project": "StonkBrokers",
@@ -270,6 +312,7 @@
       "address": "0xe934e36A439C94017B64a3FecE66AF12099aBF50",
       "source": "coingecko.com/en/coins/stonkbroker + contratto dell'ecosistema Clutch",
       "source_tier": "incubator",
+      "disclosures": [],
       "findings": [
         {
           "field": "symbol",
@@ -279,7 +322,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "26530 holder"
+          "detail": "26531 holder"
         },
         {
           "field": "supply",
@@ -289,7 +332,12 @@
         {
           "field": "market",
           "state": "VERIFIED",
-          "detail": "mcap $45,774,210 \u00b7 vol24h $6,380,518"
+          "detail": "$0.01836 \u00b7 liq $3,130,392 \u00b7 vol24h $4,393,830 \u00b7 mcap $44,194,216 \u00b7 30 coppie, principale su uniswap"
+        },
+        {
+          "field": "exitability",
+          "state": "VERIFIED",
+          "detail": "liquidita' = 7.1% della capitalizzazione"
         },
         {
           "field": "concentration",
@@ -312,6 +360,7 @@
       "address": "0x8d6FF05c40899bFbC618e203052A8cd02D0e9581",
       "source": "bio di x.com/OakmontVault ($RESERVE 0x8d6F\u2026)",
       "source_tier": "project",
+      "disclosures": [],
       "findings": [
         {
           "field": "symbol",
@@ -330,8 +379,13 @@
         },
         {
           "field": "market",
-          "state": "COULD_NOT_VERIFY",
-          "detail": "explorer riporta mcap e volume a zero \u2014 non significa assenza di mercato, significa che questa fonte non li ha"
+          "state": "VERIFIED",
+          "detail": "$0.01654 \u00b7 liq $301,299 \u00b7 vol24h $73,834 \u00b7 mcap $593,046 \u00b7 3 coppie, principale su up"
+        },
+        {
+          "field": "exitability",
+          "state": "VERIFIED",
+          "detail": "liquidita' = 50.8% della capitalizzazione"
         },
         {
           "field": "concentration",
@@ -346,7 +400,7 @@
       ],
       "namesakes": 50,
       "addr_hits": 1,
-      "outcome": "COULD_NOT_VERIFY"
+      "outcome": "VERIFIED"
     }
   ]
 }

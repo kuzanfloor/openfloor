@@ -11,10 +11,23 @@ intent, and it never returns a verdict on anyone's character.
 |---|---|
 | `VERIFIED` | measured, and it matches what was stated |
 | `DISCREPANCY` | measured, and it does not match |
+| `DISCREPANCY_DISCLOSED` | it does not match, **and the team said so first** |
 | `COULD_NOT_VERIFY` | **not a hedge.** A check that cannot confirm what it asserts must not collapse into "fine" |
 
-The third is the one that matters. Most tools in this space have two states and
-quietly route uncertainty into the good one.
+The last two are the ones that matter. Most tools in this space have two states
+and quietly route uncertainty into the good one.
+
+A team that announces a condition before anyone measures it has done the thing
+this repository exists to encourage. Reporting that identically to a condition
+someone had to discover would punish disclosure, which is the opposite of the
+point. The number does not change; what is said next to it does.
+
+## Source tiers
+
+`project` › `incubator` › `unconfirmed`. An address published by the project
+itself is not the same evidence as one linked by whoever incubated it, and
+flattening the two into "confirmed" throws away the only thing separating them.
+`unconfirmed` still caps the verdict at `COULD_NOT_VERIFY`.
 
 ## Provenance gates everything downstream
 
@@ -38,6 +51,17 @@ On Robinhood Chain you cannot find a token by searching for it.
 The only query with a single correct answer is the complete address, taken from a
 channel the project controls. That is a property of the chain, not of any project,
 and it is reported once at chain level rather than charged to each subject.
+
+## Market data does not come from the explorer
+
+The explorer's market fields return zero for every token here. A field that
+fails on 100% of subjects is measuring the source, not the subjects. Prices,
+liquidity and volume come from DexScreener, filtered to this chain.
+
+From that, one derived measure: **liquidity as a share of market cap**. A
+headline capitalisation with no depth behind it is not realisable, and the
+distance between those two numbers is the whole difference between a quoted
+price and an exit.
 
 ## Concentration is read in two parts
 
