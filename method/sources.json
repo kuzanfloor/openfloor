@@ -1,13 +1,59 @@
 {
   "_note": "Ogni indirizzo porta la sua provenienza. Un indirizzo senza fonte autenticata non entra qui: su Robinhood Chain la ricerca per simbolo o per nome restituisce decine di omonimi, e persino la ricerca per prefisso di indirizzo e' avvelenata da token che si chiamano come l'indirizzo vero. La catena di fiducia parte dalla fonte, non dall'explorer.",
-  "chain": {"name": "Robinhood Chain", "id": 4663, "explorer": "https://robinhoodchain.blockscout.com"},
+  "chain": {
+    "name": "Robinhood Chain",
+    "id": 4663,
+    "explorer": "https://robinhoodchain.blockscout.com"
+  },
   "subjects": [
-    {"project": "DERP",        "symbol": "DERP",        "address": "0x6543B7746ca744C4bb2198191E71f40FF04C41b9", "source": "stonkbrokers.cash/launcher/special-projects", "retrieved": "2026-08-17"},
-    {"project": "Chain Mancers","symbol": "MANCER",     "address": "0xc72F232a6869e6CF34dC06129AfFD07F8a2a246A", "source": "stonkbrokers.cash/launcher/special-projects", "retrieved": "2026-08-17"},
-    {"project": "TickerYard",  "symbol": "YARD",        "address": "0xE3FA12dA7fa026B21817f16622E8AE48fA785166", "source": "stonkbrokers.cash/launcher/special-projects", "retrieved": "2026-08-17"},
-    {"project": "Sleuth Intel","symbol": "SLEUTH",      "address": "0x4325fB15ea3b0C12aF4ae1beEfBCf5E68B8B3A92", "source": "blockscout name match, NON confermato da fonte di progetto", "retrieved": "2026-08-18"},
-    {"project": "The Card Wall","symbol": "WALL",       "address": "0xB03058B8A39f3967DF08d833682C1c99b29821B1", "source": "stonkbrokers.cash/launcher/special-projects", "retrieved": "2026-08-17"},
-    {"project": "Oakmont Vault","symbol": "STRIKE",     "address": "0x5aeD379A72BD2533371d153135c47d5EB61BaBc8", "source": "stonkbrokers.cash/launcher/special-projects", "retrieved": "2026-08-17"},
-    {"project": "StonkBrokers","symbol": "STONKBROKER", "address": "0xe934e36A439C94017B64a3FecE66AF12099aBF50", "source": "coingecko.com/en/coins/stonkbroker", "retrieved": "2026-08-17"}
+    {
+      "project": "DERP",
+      "symbol": "DERP",
+      "address": "0x6543B7746ca744C4bb2198191E71f40FF04C41b9",
+      "source": "stonkbrokers.cash/launcher/special-projects",
+      "retrieved": "2026-08-17"
+    },
+    {
+      "project": "Chain Mancers",
+      "symbol": "MANCER",
+      "address": "0xc72F232a6869e6CF34dC06129AfFD07F8a2a246A",
+      "source": "stonkbrokers.cash/launcher/special-projects",
+      "retrieved": "2026-08-17"
+    },
+    {
+      "project": "TickerYard",
+      "symbol": "YARD",
+      "address": "0xE3FA12dA7fa026B21817f16622E8AE48fA785166",
+      "source": "stonkbrokers.cash/launcher/special-projects",
+      "retrieved": "2026-08-17"
+    },
+    {
+      "project": "Sleuth Intel",
+      "symbol": "SLEUTH",
+      "address": "0x4325fB15ea3b0C12aF4ae1beEfBCf5E68B8B3A92",
+      "source": "NON confermato — nessun canale di progetto raggiungibile pubblica un CA (vedi reports/open-questions.md)",
+      "retrieved": "2026-08-18"
+    },
+    {
+      "project": "The Card Wall",
+      "symbol": "WALL",
+      "address": "0xB03058B8A39f3967DF08d833682C1c99b29821B1",
+      "source": "stonkbrokers.cash/launcher/special-projects",
+      "retrieved": "2026-08-17"
+    },
+    {
+      "project": "Oakmont Vault",
+      "symbol": "STRIKE",
+      "address": "0x5aeD379A72BD2533371d153135c47d5EB61BaBc8",
+      "source": "stonkbrokers.cash/launcher/special-projects",
+      "retrieved": "2026-08-17"
+    },
+    {
+      "project": "StonkBrokers",
+      "symbol": "STONKBROKER",
+      "address": "0xe934e36A439C94017B64a3FecE66AF12099aBF50",
+      "source": "coingecko.com/en/coins/stonkbroker",
+      "retrieved": "2026-08-17"
+    }
   ]
 }
