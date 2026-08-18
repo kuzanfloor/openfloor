@@ -22,6 +22,25 @@ from pathlib import Path
 API = "https://robinhoodchain.blockscout.com/api/v2"
 DEX = "https://api.dexscreener.com/latest/dex/tokens"
 CHAIN = "robinhood"
+
+# Provenienza derivata dalla CHAIN, non dalla cooperazione del soggetto. Un
+# verificatore che dipende dal verificato per sapere cosa verificare funziona
+# solo sui volontari.
+# ATTENZIONE — questo NON e' una credenziale. Il factory di Clutch e'
+# permissionless: al 18/08 ha deployato 198 contratti, fra cui 4 token
+# chiamati MANCER, 2 chiamati SLEUTH, ~15 chiamati CLOCKIN e decine di test.
+# "Uscito dal factory" restringe l'insieme dei candidati e non dice altro.
+# La versione precedente di questo file diceva che un omonimo non poteva
+# falsificarlo: era falso, e quattro omonimi lo stavano gia' facendo.
+PERMISSIONLESS_FACTORIES = {
+    "0x662003bf6049e36b4e887d47b8df8718ffbbc6c2": "CollectionTokenDeployer (Clutch) — permissionless",
+}
+# CREATE2 universale: chiunque puo' usarlo, quindi non dice niente in nessuna
+# direzione. Va distinto dal silenzio, altrimenti sembra un'assenza di prova
+# quando e' un'assenza di segnale.
+NEUTRAL_DEPLOYERS = {
+    "0x4e59b44847b379578588920ca78fbf26c0b4956c": "Deterministic Deployment Proxy (CREATE2)",
+}
 UA = {"User-Agent": "openfloor-baseline/0.1"}
 
 VERIFIED = "VERIFIED"
@@ -109,7 +128,13 @@ class Subject:
 
     @property
     def outcome(self) -> str:
-        states = {f.state for f in self.findings}
+        # La provenienza onchain e' un asse ADDITIVO: puo' inchiodare (se il
+        # deployer tiene il sacco) o rafforzare (se viene da un factory), ma
+        # la sua assenza non e' una mancata verifica del soggetto — e' silenzio
+        # della chain. Congiungerla con la fonte fa cadere token sani per non
+        # aver detto niente di male.
+        states = {f.state for f in self.findings
+                  if not (f.field == "onchain_provenance" and f.state == UNVERIFIED)}
         # Una fonte non confermata mette un TETTO al verdetto. Non sapendo se
         # il soggetto e' davvero il soggetto, nessuna misura su di esso puo'
         # essere pubblicata come discrepanza: si affermerebbe qualcosa su un
@@ -210,6 +235,40 @@ def check(sub: Subject) -> Subject:
                 + (" — oltre 25% in mani singole, da spiegare" if e_pct >= 25 else ""))
     else:
         sub.add("concentration", UNVERIFIED, "lista holder non disponibile")
+
+    # --- provenienza onchain ---
+    meta = get(f"/addresses/{sub.address}") or {}
+    dep = (meta.get("creator_address_hash") or "").lower()
+    if dep in PERMISSIONLESS_FACTORIES:
+        sub.add("onchain_provenance", UNVERIFIED,
+                f"deployato da {PERMISSIONLESS_FACTORIES[dep]} — chiunque puo' usarlo, "
+                "quindi restringe i candidati e non prova nulla")
+    elif dep in NEUTRAL_DEPLOYERS:
+        sub.add("onchain_provenance", UNVERIFIED,
+                f"deployato via {NEUTRAL_DEPLOYERS[dep]} — chiunque puo' usarlo, "
+                "quindi non dice nulla in nessuna direzione")
+    elif dep:
+        dmeta = get(f"/addresses/{dep}") or {}
+        if dmeta.get("is_contract"):
+            sub.add("onchain_provenance", VERIFIED,
+                    f"deployato dal contratto {dep[:10]}… — non da un portafoglio")
+        else:
+            # Il deployer e' una persona: e' un problema solo se e' anche fra
+            # chi tiene il token. Deployare da EOA e' normale; deployare e
+            # restare il maggiore possessore e' un'altra cosa.
+            hs2 = get(f"/tokens/{sub.address}/holders") or {}
+            top = {(h.get("address") or {}).get("hash", "").lower(): float(h.get("value", 0))
+                   for h in hs2.get("items", [])[:10]}
+            supply_i = int(tok.get("total_supply") or 0)
+            share = top.get(dep, 0) / supply_i * 100 if supply_i else 0
+            if share >= 10:
+                sub.add("onchain_provenance", DISCREPANCY,
+                        f"deployato da un portafoglio ({dep[:10]}…) che ne detiene il {share:.1f}%")
+            else:
+                sub.add("onchain_provenance", UNVERIFIED,
+                        f"deployato da un portafoglio ({dep[:10]}…), che non e' fra i primi detentori")
+    else:
+        sub.add("onchain_provenance", UNVERIFIED, "deployer non leggibile dall'explorer")
 
     n_sym, n_addr = confusion_surface(sub.symbol, sub.address)
     sub.namesakes = n_sym
