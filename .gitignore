@@ -2,3 +2,5 @@ private/
 .env
 *.key
 node_modules/
+__pycache__/
+*.pyc
