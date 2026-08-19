@@ -161,6 +161,88 @@ def confusion_surface(symbol: str, address: str) -> tuple[int, int]:
     return n_sym, n_addr
 
 
+def cluster(symbol: str, limit: int = 14) -> list[dict]:
+    # Tutti i token che portano ESATTAMENTE questo simbolo, arricchiti con cio'
+    # che costa: holder e liquidita'.
+    d = get("/search", {"q": symbol}) or {}
+    hits = [i for i in d.get("items", [])
+            if i.get("type") == "token"
+            and (i.get("symbol") or "").upper() == symbol.upper()][:limit]
+    out = []
+    for h in hits:
+        a = h.get("address_hash") or h.get("address")
+        if not a:
+            continue
+        tk = get(f"/tokens/{a}") or {}
+        mk = dexscreener(a) or {}
+        out.append({"address": a, "name": tk.get("name") or "",
+                    "holders": int(tk.get("holders_count") or 0),
+                    "liquidity": float(mk.get("liquidity") or 0)})
+        time.sleep(0.2)
+    return out
+
+
+def displacement(sub: Subject) -> None:
+    """Quanto la folla si e' spostata dal token che il progetto ha pubblicato.
+
+    NON sceglie il candidato dominante. Il caso SLEUTH dimostra perche': il
+    token vero ha 487 detentori, l'omonimo 4.401 — una regola che incorona il
+    dominante incoronerebbe l'impostore. Cio' che si misura e' la DISTANZA fra
+    l'indirizzo pubblicato e quello che la gente tiene davvero, che e' un fatto
+    utile in entrambe le direzioni e non richiede il permesso di nessuno.
+    """
+    peers = cluster(sub.symbol)
+    if len(peers) <= 1:
+        sub.add("displacement", VERIFIED, "nessun omonimo con simbolo identico")
+        return
+
+    mine = sub.address.lower()
+    by_h = sorted(peers, key=lambda p: p["holders"], reverse=True)
+    rank = next((i + 1 for i, p in enumerate(by_h) if p["address"].lower() == mine), None)
+    rival = next((p for p in by_h if p["address"].lower() != mine), None)
+
+    if rank is None:
+        sub.add("displacement", UNVERIFIED,
+                f"{len(peers)} token con simbolo {sub.symbol}; l'indirizzo in esame "
+                "non compare nella pagina di ricerca")
+        return
+
+    if not sub.source_confirmed:
+        # Senza un indirizzo confermato non c'e' un riferimento da cui misurare
+        # uno spostamento: si puo' solo dire quanti sono.
+        sub.add("displacement", UNVERIFIED,
+                f"{len(peers)} token con simbolo {sub.symbol}, nessuno confermato — "
+                "il gruppo si puo' contare, non arbitrare")
+        return
+
+    # Il rango si misura sulla LIQUIDITA', non sui detentori. Un airdrop di
+    # polvere compra 25.000 detentori a costo zero — misurato: l'omonimo di WALL
+    # ne ha 25.419 con liquidita' 0 e volume 0. Contare i detentori qui
+    # significava misurare lo spam e chiamarlo adozione.
+    by_l = sorted(peers, key=lambda p: p["liquidity"], reverse=True)
+    lrank = next((i + 1 for i, p in enumerate(by_l) if p["address"].lower() == mine), None)
+    lrival = next((p for p in by_l if p["address"].lower() != mine), None)
+    mine_l = by_l[lrank - 1]["liquidity"] if lrank else 0.0
+
+    dust = [p for p in peers
+            if p["address"].lower() != mine and p["liquidity"] == 0 and p["holders"] >= 500]
+    if dust:
+        top = max(dust, key=lambda p: p["holders"])
+        sub.add("dust_cluster", DISCREPANCY,
+                f"{len(dust)} omonimi senza alcuna liquidita' ma con detentori: il maggiore "
+                f"({top['address'][:10]}…) ne ha {top['holders']:,} contro i {by_h[0]['holders']:,} "
+                "del piu' detenuto. Sono airdrop, non mercati — ma un utente li trova cercando")
+
+    if lrank == 1 or (lrival and lrival["liquidity"] == 0):
+        sub.add("displacement", VERIFIED,
+                f"fra {len(peers)} omonimi, l'indirizzo pubblicato ha la liquidita' maggiore "
+                f"(${mine_l:,.0f})")
+    else:
+        sub.add("displacement", DISCREPANCY,
+                f"un omonimo ha piu' liquidita' del token pubblicato: "
+                f"${lrival['liquidity']:,.0f} contro ${mine_l:,.0f} ({lrival['address'][:10]}…). "
+                "Questo e' spiazzamento vero, non polvere")
+
 def check(sub: Subject) -> Subject:
     if not sub.source_confirmed:
         sub.add("provenance", UNVERIFIED,
@@ -269,6 +351,8 @@ def check(sub: Subject) -> Subject:
                         f"deployato da un portafoglio ({dep[:10]}…), che non e' fra i primi detentori")
     else:
         sub.add("onchain_provenance", UNVERIFIED, "deployer non leggibile dall'explorer")
+
+    displacement(sub)
 
     n_sym, n_addr = confusion_surface(sub.symbol, sub.address)
     sub.namesakes = n_sym

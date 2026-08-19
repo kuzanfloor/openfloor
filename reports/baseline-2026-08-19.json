@@ -1,0 +1,486 @@
+{
+  "generated": "2026-08-19",
+  "chain": {
+    "name": "Robinhood Chain",
+    "id": 4663,
+    "explorer": "https://robinhoodchain.blockscout.com"
+  },
+  "chain_observation": {
+    "finding": "la ricerca per simbolo non e' utilizzabile per identificare un token",
+    "evidence": "ogni simbolo testato restituisce 50 risultati, che e' il limite di pagina dell'API di Blockscout: il numero reale di omonimi e' >= a questo e non e' misurabile da questo endpoint. Misurato invece con certezza: la ricerca per prefisso di indirizzo restituisce token il cui campo nome E' l'indirizzo del contratto legittimo, cioe' squatting costruito per intercettare chi cerca l'indirizzo vero.",
+    "consequence": "l'unica query con una risposta sola e' l'indirizzo completo, preso da una fonte autenticata del progetto",
+    "applies_to": "tutti i soggetti \u2014 e' una proprieta' della chain, non dei progetti"
+  },
+  "subjects": [
+    {
+      "project": "DERP",
+      "symbol": "DERP",
+      "address": "0x6543B7746ca744C4bb2198191E71f40FF04C41b9",
+      "source": "stonkbrokers.cash/launcher/special-projects \u2014 href pubblicato dall'incubatore",
+      "source_tier": "incubator",
+      "disclosures": [],
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "DERP conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "2781 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "4,444,000,000 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "VERIFIED",
+          "detail": "$0.0001853 \u00b7 liq $43,257 \u00b7 vol24h $13,401 \u00b7 mcap $170,132 \u00b7 7 coppie, principale su uniswap"
+        },
+        {
+          "field": "exitability",
+          "state": "VERIFIED",
+          "detail": "liquidita' = 25.4% della capitalizzazione"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 85.5% in contratti (LP/locker), 2.0% in wallet"
+        },
+        {
+          "field": "onchain_provenance",
+          "state": "COULD_NOT_VERIFY",
+          "detail": "deployato da un portafoglio (0x4be25231\u2026), che non e' fra i primi detentori"
+        },
+        {
+          "field": "displacement",
+          "state": "VERIFIED",
+          "detail": "l'indirizzo pubblicato e' anche il piu' detenuto fra 14 omonimi (2,781 detentori contro 447)"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "VERIFIED"
+    },
+    {
+      "project": "Chain Mancers",
+      "symbol": "MANCER",
+      "address": "0xc72F232a6869e6CF34dC06129AfFD07F8a2a246A",
+      "source": "stonkbrokers.cash/launcher/special-projects \u2014 href pubblicato dall'incubatore",
+      "source_tier": "incubator",
+      "disclosures": [],
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "MANCER conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "5521 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "2,500,000,000 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "VERIFIED",
+          "detail": "$0.001451 \u00b7 liq $291,592 \u00b7 vol24h $233,681 \u00b7 mcap $1,260,750 \u00b7 15 coppie, principale su uniswap"
+        },
+        {
+          "field": "exitability",
+          "state": "VERIFIED",
+          "detail": "liquidita' = 23.1% della capitalizzazione"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 72.2% in contratti (LP/locker), 11.7% in wallet"
+        },
+        {
+          "field": "onchain_provenance",
+          "state": "COULD_NOT_VERIFY",
+          "detail": "deployato da CollectionTokenDeployer (Clutch) \u2014 permissionless \u2014 chiunque puo' usarlo, quindi restringe i candidati e non prova nulla"
+        },
+        {
+          "field": "displacement",
+          "state": "DISCREPANCY",
+          "detail": "il token pubblicato dal progetto e' 4o per detentori fra 14 omonimi: 5,521 contro 23,847 di 0x45c0284c\u2026 (4.3x). Piu' gente tiene un omonimo che la cosa vera"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "DISCREPANCY"
+    },
+    {
+      "project": "TickerYard",
+      "symbol": "YARD",
+      "address": "0xE3FA12dA7fa026B21817f16622E8AE48fA785166",
+      "source": "stonkbrokers.cash/launcher/special-projects \u2014 href pubblicato dall'incubatore. tickeryard.com e' un teaser, nessun CA",
+      "source_tier": "incubator",
+      "disclosures": [],
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "YARD conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "2900 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "999,999,990 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "VERIFIED",
+          "detail": "$0.001714 \u00b7 liq $622,740 \u00b7 vol24h $112,230 \u00b7 mcap $1,597,240 \u00b7 11 coppie, principale su up"
+        },
+        {
+          "field": "exitability",
+          "state": "VERIFIED",
+          "detail": "liquidita' = 39.0% della capitalizzazione"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 79.9% in contratti (LP/locker), 12.7% in wallet"
+        },
+        {
+          "field": "onchain_provenance",
+          "state": "COULD_NOT_VERIFY",
+          "detail": "deployato da CollectionTokenDeployer (Clutch) \u2014 permissionless \u2014 chiunque puo' usarlo, quindi restringe i candidati e non prova nulla"
+        },
+        {
+          "field": "displacement",
+          "state": "DISCREPANCY",
+          "detail": "il token pubblicato dal progetto e' 2o per detentori fra 14 omonimi: 2,900 contro 12,910 di 0xA2413E78\u2026 (4.5x). Piu' gente tiene un omonimo che la cosa vera"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "DISCREPANCY"
+    },
+    {
+      "project": "Sleuth Intel",
+      "symbol": "SLEUTH",
+      "address": "0x193674b72B6aA1905FC47BdbC19b30A53b666666",
+      "source": "x.com/sleuthintel status 2088058058303848772 (2026-08-14): 'The only CA'",
+      "source_tier": "project",
+      "disclosures": [
+        {
+          "covers": "exitability",
+          "statement": "liquidita' ritirata e trading in pausa, annunciato dal team",
+          "source": "x.com/sleuthintel 2088595753643938104 (2026-08-15)"
+        }
+      ],
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "SLEUTH conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "487 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "100,000,000 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "VERIFIED",
+          "detail": "$0.001318 \u00b7 liq $2 \u00b7 vol24h $1 \u00b7 mcap $131,822 \u00b7 1 coppie, principale su uniswap"
+        },
+        {
+          "field": "exitability",
+          "state": "DISCREPANCY_DISCLOSED",
+          "detail": "liquidita' = 0.0% della capitalizzazione \u2014 sotto il 2%, la cifra dichiarata non e' realizzabile \u00b7 DICHIARATO dal team: liquidita' ritirata e trading in pausa, annunciato dal team (x.com/sleuthintel 2088595753643938104 (2026-08-15))"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 99.6% in contratti (LP/locker), 0.2% in wallet"
+        },
+        {
+          "field": "onchain_provenance",
+          "state": "COULD_NOT_VERIFY",
+          "detail": "deployato via Deterministic Deployment Proxy (CREATE2) \u2014 chiunque puo' usarlo, quindi non dice nulla in nessuna direzione"
+        },
+        {
+          "field": "displacement",
+          "state": "DISCREPANCY",
+          "detail": "il token pubblicato dal progetto e' 2o per detentori fra 14 omonimi: 487 contro 515 di 0x9032B4C8\u2026 (1.1x). Piu' gente tiene un omonimo che la cosa vera"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "DISCREPANCY"
+    },
+    {
+      "project": "The Card Wall",
+      "symbol": "WALL",
+      "address": "0xB03058B8A39f3967DF08d833682C1c99b29821B1",
+      "source": "stonkbrokers.cash/launcher/special-projects \u2014 href pubblicato dall'incubatore. protocol.thecardwall.com dice 'coming soon', nessun CA",
+      "source_tier": "incubator",
+      "disclosures": [],
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "WALL conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "1963 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "2,222,000,000 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "VERIFIED",
+          "detail": "$0.00113 \u00b7 liq $356,473 \u00b7 vol24h $83,607 \u00b7 mcap $2,159,524 \u00b7 7 coppie, principale su up"
+        },
+        {
+          "field": "exitability",
+          "state": "VERIFIED",
+          "detail": "liquidita' = 16.5% della capitalizzazione"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 72.8% in contratti (LP/locker), 17.8% in wallet"
+        },
+        {
+          "field": "onchain_provenance",
+          "state": "COULD_NOT_VERIFY",
+          "detail": "deployato da CollectionTokenDeployer (Clutch) \u2014 permissionless \u2014 chiunque puo' usarlo, quindi restringe i candidati e non prova nulla"
+        },
+        {
+          "field": "displacement",
+          "state": "DISCREPANCY",
+          "detail": "il token pubblicato dal progetto e' 2o per detentori fra 2 omonimi: 1,963 contro 25,419 di 0xCc965946\u2026 (12.9x). Piu' gente tiene un omonimo che la cosa vera"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "DISCREPANCY"
+    },
+    {
+      "project": "Oakmont Vault",
+      "symbol": "STRIKE",
+      "address": "0x5aeD379A72BD2533371d153135c47d5EB61BaBc8",
+      "source": "bio di x.com/OakmontVault ($STRIKE 0x5aeD\u2026) + href su stonkbrokers.cash \u2014 due fonti concordi",
+      "source_tier": "project",
+      "disclosures": [],
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "STRIKE conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "1760 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "99,989,770 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "VERIFIED",
+          "detail": "$0.01423 \u00b7 liq $199,929 \u00b7 vol24h $305,449 \u00b7 mcap $1,423,750 \u00b7 6 coppie, principale su up"
+        },
+        {
+          "field": "exitability",
+          "state": "VERIFIED",
+          "detail": "liquidita' = 14.0% della capitalizzazione"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 81.2% in contratti (LP/locker), 5.2% in wallet"
+        },
+        {
+          "field": "onchain_provenance",
+          "state": "VERIFIED",
+          "detail": "deployato dal contratto 0xc6cc8979\u2026 \u2014 non da un portafoglio"
+        },
+        {
+          "field": "displacement",
+          "state": "VERIFIED",
+          "detail": "l'indirizzo pubblicato e' anche il piu' detenuto fra 14 omonimi (1,760 detentori contro 230)"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "VERIFIED"
+    },
+    {
+      "project": "StonkBrokers",
+      "symbol": "STONKBROKER",
+      "address": "0xe934e36A439C94017B64a3FecE66AF12099aBF50",
+      "source": "coingecko.com/en/coins/stonkbroker + contratto dell'ecosistema Clutch",
+      "source_tier": "incubator",
+      "disclosures": [],
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "STONKBROKER conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "26540 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "2,407,208,598 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "VERIFIED",
+          "detail": "$0.0187 \u00b7 liq $3,160,960 \u00b7 vol24h $2,065,952 \u00b7 mcap $45,005,176 \u00b7 30 coppie, principale su uniswap"
+        },
+        {
+          "field": "exitability",
+          "state": "VERIFIED",
+          "detail": "liquidita' = 7.0% della capitalizzazione"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 54.4% in contratti (LP/locker), 5.8% in wallet"
+        },
+        {
+          "field": "onchain_provenance",
+          "state": "COULD_NOT_VERIFY",
+          "detail": "deployato da un portafoglio (0xb668382c\u2026), che non e' fra i primi detentori"
+        },
+        {
+          "field": "displacement",
+          "state": "VERIFIED",
+          "detail": "l'indirizzo pubblicato e' anche il piu' detenuto fra 7 omonimi (26,540 detentori contro 25,169)"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "VERIFIED"
+    },
+    {
+      "project": "Oakmont Vault (reserve)",
+      "symbol": "RESERVE",
+      "address": "0x8d6FF05c40899bFbC618e203052A8cd02D0e9581",
+      "source": "bio di x.com/OakmontVault ($RESERVE 0x8d6F\u2026)",
+      "source_tier": "project",
+      "disclosures": [],
+      "findings": [
+        {
+          "field": "symbol",
+          "state": "VERIFIED",
+          "detail": "RESERVE conforme alla fonte"
+        },
+        {
+          "field": "holders",
+          "state": "VERIFIED",
+          "detail": "573 holder"
+        },
+        {
+          "field": "supply",
+          "state": "VERIFIED",
+          "detail": "36,433,236 token, 18 decimali"
+        },
+        {
+          "field": "market",
+          "state": "VERIFIED",
+          "detail": "$0.01467 \u00b7 liq $278,621 \u00b7 vol24h $65,491 \u00b7 mcap $534,452 \u00b7 3 coppie, principale su up"
+        },
+        {
+          "field": "exitability",
+          "state": "VERIFIED",
+          "detail": "liquidita' = 52.1% della capitalizzazione"
+        },
+        {
+          "field": "concentration",
+          "state": "VERIFIED",
+          "detail": "top-10: 30.1% in contratti (LP/locker), 15.8% in wallet"
+        },
+        {
+          "field": "onchain_provenance",
+          "state": "VERIFIED",
+          "detail": "deployato dal contratto 0xc6cc8979\u2026 \u2014 non da un portafoglio"
+        },
+        {
+          "field": "displacement",
+          "state": "VERIFIED",
+          "detail": "l'indirizzo pubblicato e' anche il piu' detenuto fra 3 omonimi (573 detentori contro 77)"
+        },
+        {
+          "field": "address_uniqueness",
+          "state": "VERIFIED",
+          "detail": "indirizzo completo \u2192 un solo token"
+        }
+      ],
+      "namesakes": 50,
+      "addr_hits": 1,
+      "outcome": "VERIFIED"
+    }
+  ]
+}

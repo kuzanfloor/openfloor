@@ -38,12 +38,12 @@
         {
           "field": "market",
           "state": "VERIFIED",
-          "detail": "$0.0001812 \u00b7 liq $42,667 \u00b7 vol24h $28,442 \u00b7 mcap $91,186 \u00b7 8 coppie, principale su uniswap"
+          "detail": "$0.0001802 \u00b7 liq $42,547 \u00b7 vol24h $27,883 \u00b7 mcap $165,434 \u00b7 8 coppie, principale su uniswap"
         },
         {
           "field": "exitability",
           "state": "VERIFIED",
-          "detail": "liquidita' = 46.8% della capitalizzazione"
+          "detail": "liquidita' = 25.7% della capitalizzazione"
         },
         {
           "field": "concentration",
@@ -81,7 +81,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "5489 holder"
+          "detail": "5490 holder"
         },
         {
           "field": "supply",
@@ -91,12 +91,12 @@
         {
           "field": "market",
           "state": "VERIFIED",
-          "detail": "$0.001496 \u00b7 liq $295,122 \u00b7 vol24h $347,799 \u00b7 mcap $1,288,441 \u00b7 17 coppie, principale su uniswap"
+          "detail": "$0.001495 \u00b7 liq $294,960 \u00b7 vol24h $347,754 \u00b7 mcap $1,298,799 \u00b7 17 coppie, principale su uniswap"
         },
         {
           "field": "exitability",
           "state": "VERIFIED",
-          "detail": "liquidita' = 22.9% della capitalizzazione"
+          "detail": "liquidita' = 22.7% della capitalizzazione"
         },
         {
           "field": "concentration",
@@ -105,8 +105,8 @@
         },
         {
           "field": "onchain_provenance",
-          "state": "VERIFIED",
-          "detail": "deployato da CollectionTokenDeployer (Clutch) \u2014 uscito da un launchpad noto, cosa che un omonimo non puo' falsificare"
+          "state": "COULD_NOT_VERIFY",
+          "detail": "deployato da CollectionTokenDeployer (Clutch) \u2014 permissionless \u2014 chiunque puo' usarlo, quindi restringe i candidati e non prova nulla"
         },
         {
           "field": "address_uniqueness",
@@ -134,7 +134,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "2916 holder"
+          "detail": "2917 holder"
         },
         {
           "field": "supply",
@@ -144,7 +144,7 @@
         {
           "field": "market",
           "state": "VERIFIED",
-          "detail": "$0.001758 \u00b7 liq $634,548 \u00b7 vol24h $187,959 \u00b7 mcap $1,641,237 \u00b7 13 coppie, principale su up"
+          "detail": "$0.001758 \u00b7 liq $634,548 \u00b7 vol24h $187,958 \u00b7 mcap $1,641,237 \u00b7 13 coppie, principale su up"
         },
         {
           "field": "exitability",
@@ -158,8 +158,8 @@
         },
         {
           "field": "onchain_provenance",
-          "state": "VERIFIED",
-          "detail": "deployato da CollectionTokenDeployer (Clutch) \u2014 uscito da un launchpad noto, cosa che un omonimo non puo' falsificare"
+          "state": "COULD_NOT_VERIFY",
+          "detail": "deployato da CollectionTokenDeployer (Clutch) \u2014 permissionless \u2014 chiunque puo' usarlo, quindi restringe i candidati e non prova nulla"
         },
         {
           "field": "address_uniqueness",
@@ -256,7 +256,7 @@
         {
           "field": "market",
           "state": "VERIFIED",
-          "detail": "$0.001164 \u00b7 liq $361,801 \u00b7 vol24h $245,318 \u00b7 mcap $2,233,538 \u00b7 8 coppie, principale su up"
+          "detail": "$0.001161 \u00b7 liq $361,242 \u00b7 vol24h $245,429 \u00b7 mcap $2,228,793 \u00b7 8 coppie, principale su up"
         },
         {
           "field": "exitability",
@@ -270,8 +270,8 @@
         },
         {
           "field": "onchain_provenance",
-          "state": "VERIFIED",
-          "detail": "deployato da CollectionTokenDeployer (Clutch) \u2014 uscito da un launchpad noto, cosa che un omonimo non puo' falsificare"
+          "state": "COULD_NOT_VERIFY",
+          "detail": "deployato da CollectionTokenDeployer (Clutch) \u2014 permissionless \u2014 chiunque puo' usarlo, quindi restringe i candidati e non prova nulla"
         },
         {
           "field": "address_uniqueness",
@@ -309,7 +309,7 @@
         {
           "field": "market",
           "state": "VERIFIED",
-          "detail": "$0.01651 \u00b7 liq $220,011 \u00b7 vol24h $392,401 \u00b7 mcap $1,651,374 \u00b7 6 coppie, principale su up"
+          "detail": "$0.0167 \u00b7 liq $221,710 \u00b7 vol24h $393,171 \u00b7 mcap $1,670,129 \u00b7 6 coppie, principale su up"
         },
         {
           "field": "exitability",
@@ -319,7 +319,7 @@
         {
           "field": "concentration",
           "state": "VERIFIED",
-          "detail": "top-10: 80.6% in contratti (LP/locker), 5.2% in wallet"
+          "detail": "top-10: 80.4% in contratti (LP/locker), 5.2% in wallet"
         },
         {
           "field": "onchain_provenance",
@@ -352,7 +352,7 @@
         {
           "field": "holders",
           "state": "VERIFIED",
-          "detail": "26528 holder"
+          "detail": "26525 holder"
         },
         {
           "field": "supply",
@@ -362,7 +362,7 @@
         {
           "field": "market",
           "state": "VERIFIED",
-          "detail": "$0.01819 \u00b7 liq $3,116,448 \u00b7 vol24h $4,402,530 \u00b7 mcap $43,787,484 \u00b7 30 coppie, principale su uniswap"
+          "detail": "$0.01818 \u00b7 liq $3,114,640 \u00b7 vol24h $4,403,544 \u00b7 mcap $43,759,301 \u00b7 30 coppie, principale su uniswap"
         },
         {
           "field": "exitability",
@@ -410,22 +410,22 @@
         {
           "field": "supply",
           "state": "VERIFIED",
-          "detail": "35,836,547 token, 18 decimali"
+          "detail": "35,748,147 token, 18 decimali"
         },
         {
           "field": "market",
           "state": "VERIFIED",
-          "detail": "$0.01654 \u00b7 liq $301,299 \u00b7 vol24h $73,834 \u00b7 mcap $593,046 \u00b7 3 coppie, principale su up"
+          "detail": "$0.01629 \u00b7 liq $295,222 \u00b7 vol24h $75,280 \u00b7 mcap $582,555 \u00b7 3 coppie, principale su up"
         },
         {
           "field": "exitability",
           "state": "VERIFIED",
-          "detail": "liquidita' = 50.8% della capitalizzazione"
+          "detail": "liquidita' = 50.7% della capitalizzazione"
         },
         {
           "field": "concentration",
           "state": "VERIFIED",
-          "detail": "top-10: 28.7% in contratti (LP/locker), 16.1% in wallet"
+          "detail": "top-10: 28.5% in contratti (LP/locker), 16.1% in wallet"
         },
         {
           "field": "onchain_provenance",
