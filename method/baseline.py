@@ -23,6 +23,12 @@ API = "https://robinhoodchain.blockscout.com/api/v2"
 DEX = "https://api.dexscreener.com/latest/dex/tokens"
 CHAIN = "robinhood"
 
+# Un token dell'ecosistema non e' un metro affidabile per misurare l'ecosistema.
+# Le pool WALL/STONKBROKER prezzano WALL a $749M; quelle WALL/WETH a $1,9M —
+# fattore 390. Prendere "la coppia con piu' liquidita'" leggeva l'una o l'altra
+# a seconda del giorno. Si misura contro un'unita' con un prezzo indipendente.
+RELIABLE_QUOTES = {"WETH", "ETH", "USDG", "USDC", "USDT"}
+
 # Provenienza derivata dalla CHAIN, non dalla cooperazione del soggetto. Un
 # verificatore che dipende dal verificato per sapere cosa verificare funziona
 # solo sui volontari.
@@ -80,8 +86,15 @@ def dexscreener(address: str) -> dict | None:
     pairs = [p for p in (d.get("pairs") or []) if p.get("chainId") == CHAIN]
     if not pairs:
         return None
-    best = max(pairs, key=lambda p: float((p.get("liquidity") or {}).get("usd") or 0))
+    def liq(p):
+        return float((p.get("liquidity") or {}).get("usd") or 0)
+
+    trusted = [p for p in pairs
+               if ((p.get("quoteToken") or {}).get("symbol") or "").upper() in RELIABLE_QUOTES]
+    best = max(trusted or pairs, key=liq)
     return {
+        "quote_trusted": bool(trusted),
+        "quote": (best.get("quoteToken") or {}).get("symbol"),
         "price": float(best.get("priceUsd") or 0),
         "liquidity": float((best.get("liquidity") or {}).get("usd") or 0),
         "volume24h": float((best.get("volume") or {}).get("h24") or 0),
@@ -281,7 +294,11 @@ def check(sub: Subject) -> Subject:
     else:
         sub.add("market", VERIFIED,
                 f"${mk['price']:.6g} · liq ${mk['liquidity']:,.0f} · vol24h ${mk['volume24h']:,.0f} "
-                f"· mcap ${mk['mcap']:,.0f} · {mk['pairs']} coppie, principale su {mk['dex']}")
+                f"· mcap ${mk['mcap']:,.0f} · quotato in {mk['quote']} · {mk['pairs']} coppie, "
+                f"principale su {mk['dex']}"
+                + ("" if mk["quote_trusted"] else
+                   " — ATTENZIONE: nessuna coppia quotata in un'unita' a prezzo indipendente, "
+                   "la cifra dipende dal prezzo del token di quotazione"))
 
         # Quanta della capitalizzazione e' effettivamente uscibile. Sleuth ha
         # sostenuto pubblicamente che "il market cap e' in realta' cio' che si
