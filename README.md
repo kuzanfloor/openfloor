@@ -82,6 +82,25 @@ Output: a dated JSON in `reports/`, and the same content on stdout.
 Anyone can re-run this and get the same answer. That is the point — the credential is
 the method, not the byline.
 
+## Disclosure — the operator's own positions
+
+This repository rewards a team that states a condition before anyone has to measure
+it. `DISCREPANCY_DISCLOSED` exists for exactly that. Applying the same standard here,
+to itself:
+
+The operator of openfloor also runs token projects on **Solana** under the same public
+name. They are separate repositories with separate purposes, and their existence is stated
+here so that nobody has to discover it.
+
+**On Robinhood Chain — the only chain this repository verifies — nothing has been
+launched from here, and nothing will be.** No position is held in any token that appears
+in these reports, and none will be taken while the reports continue. That constraint is
+not decoration: a verifier holding a position in what it verifies is not a verifier, and
+no amount of method survives it.
+
+If either of those ever stops being true, it will be written here before it happens, not
+after someone finds it.
+
 ## Scope
 
 This repository verifies **what a contract holds and what an explorer reports**.
