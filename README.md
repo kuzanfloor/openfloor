@@ -86,20 +86,33 @@ the method, not the byline.
 
 This repository rewards a team that states a condition before anyone has to measure
 it. `DISCREPANCY_DISCLOSED` exists for exactly that. Applying the same standard here,
-to itself:
+to itself.
 
-The operator of openfloor also runs token projects on **Solana** under the same public
-name. They are separate repositories with separate purposes, and their existence is stated
-here so that nobody has to discover it.
+### 2026-09-02 — this has changed, and it is written before it happens
 
-**On Robinhood Chain — the only chain this repository verifies — nothing has been
-launched from here, and nothing will be.** No position is held in any token that appears
-in these reports, and none will be taken while the reports continue. That constraint is
-not decoration: a verifier holding a position in what it verifies is not a verifier, and
-no amount of method survives it.
+The previous version of this section said that on Robinhood Chain nothing would be
+launched from here and no position would be taken while the reports continue. It carried
+its own condition: *if either of those ever stops being true, it will be written here
+before it happens, not after someone finds it.* This is that writing.
 
-If either of those ever stops being true, it will be written here before it happens, not
-after someone finds it.
+The operator is building an autonomous trading agent that operates **on Robinhood Chain**,
+under the same public name. It takes positions in tokens launched on this chain, and a
+token of its own is intended. At the time of writing nothing has been launched and no
+position is open — which is why this notice comes first and not afterwards.
+
+The sentence that made the old promise worth anything was: *a verifier holding a position
+in what it verifies is not a verifier, and no amount of method survives it.* That is still
+true. So the conclusion is not that the constraint has been loosened. It is that **this
+repository stops verifying.**
+
+- No further reports will be published here.
+- The reports already published stand unaltered, with their dates, so anyone who read them
+  can check what was claimed and when.
+- The method and the source tiers remain readable. They were always meant to be run by
+  someone else; that does not depend on who wrote them.
+
+The operator also runs token projects on **Solana** under the same public name. That was
+stated here before and remains true.
 
 ## Scope
 
